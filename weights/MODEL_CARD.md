@@ -120,7 +120,7 @@ python -m wave_audit audit whale.wav --domain baleen --ckpt wave_audit_proposer_
 
 ## Authorship, Field Data Credit & AI-Assisted Research Disclosure
 
-- **Model & Methods Author:** **Jonas Höppner** (*Falk Viczian Solarboot-Projekte gemeinnützige GmbH*, ORCID [`0009-0004-4311-7708`](https://orcid.org/0009-0004-4311-7708)).
+- **Model & Methods Author:** **Jonas Höppner** (Independent Researcher, Germany; ORCID [`0009-0004-4311-7708`](https://orcid.org/0009-0004-4311-7708)).
 - **Ambracian Gulf Field Dataset & Expedition Leadership:** **Falk Viczian** (Skipper, *SolarWave 46*, *Falk Viczian Solarboot-Projekte gemeinnützige GmbH*, ORCID [`0000-0002-2092-7634`](https://orcid.org/0000-0002-2092-7634), Preveza, Greece) designed and operated *SolarWave 46*, collected the 2021 Ambracian Gulf 4-hydrophone acoustic dataset used for zero-shot coastal evaluation, and leads the upcoming *SolarWave 2027* expedition.
 - **COPE-Compliant AI Disclosure:** All scientific hypotheses, experimental controls, sealed-vault boundaries, and verification criteria were conceived, directed, audited, and are owned by Jonas Höppner. Implementation, automated ablation runs, and adversarial cross-checking were executed with an Antigravity / Gemini multi-agent workflow building directly upon foundational analysis and prototypes earlier created with Claude Opus. AI systems are documented as research tools, not authors.
 - **License:** Apache License 2.0 (`LICENSE` and `NOTICE`).
