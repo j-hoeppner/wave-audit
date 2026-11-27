@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAVE-AUDIT (v1–v6.0) — Subtract-and-Prove Bioacoustics</title>
+  <meta name="description" content="Full-band (15 Hz–150 kHz) waveform analysis-by-synthesis, physics-certified self-distillation, blind 4-hydrophone array-drift auditing, and background-free taxonomic identification.">
+  <style>
+    :root {
+      --bg: #06101c;
+      --bg-card: #0d1b2c;
+      --bg-elev: #12243a;
+      --border: #1e3a5f;
+      --text: #e6f0fa;
+      --muted: #93afc9;
+      --accent: #38bdf8;
+      --accent2: #2dd4bf;
+      --warn: #fbbf24;
+      --code-bg: #081422;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(1200px 600px at 15% -10%, #0e2a47 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    header {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+      color: #03111c;
+      border-color: transparent;
+    }
+    .meta-strip {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    section { padding: 48px 0; border-bottom: 1px solid rgba(30, 58, 95, 0.55); }
+    h2 { font-size: 1.65rem; margin: 0 0 18px; letter-spacing: -0.01em; }
+    h3 { font-size: 1.12rem; margin: 0 0 8px; color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent2);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: 0.9rem; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(30, 58, 95, 0.6);
+    }
+    th { background: var(--bg-elev); color: var(--accent); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #cfe7ff;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+    .notice {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      color: #fde68a;
+      font-size: 0.93rem;
+    }
+    footer {
+      padding: 36px 0 56px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .pill-warn {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">Paper 2 · Open-Science Bioacoustics · Apache-2.0</span>
+      <h1>WAVE-AUDIT (v1–v6.0)</h1>
+      <p class="subtitle">
+        <strong>Subtract-and-Prove Waveform Physics:</strong> full-band (<code>15 Hz–150 kHz</code>) time-domain model competition,
+        0%-real-audio &amp; self-distilled neural proposers, blind 4-hydrophone array-drift auditing, and background-free taxonomic identification.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/j-hoeppner/wave-audit/blob/main/paper/paper2_wave_audit_methods.pdf">Read Paper 2 (PDF)</a>
+        <a class="btn" href="https://github.com/j-hoeppner/wave-audit">GitHub Repository</a>
+        <a class="btn" href="https://huggingface.co/j-h/wave-audit-open">Hugging Face Weights</a>
+        <a class="btn" href="https://j-hoeppner.github.io/wave-token-gpt/">Paper 3: WAVE-Token &amp; WAVE-GPT &rarr;</a>
+      </div>
+      <div class="meta-strip">
+        <strong>Jonas Höppner</strong> (volunteer researcher, <em>Solarboot-Projekte gemeinnützige GmbH</em>,
+        <a href="https://orcid.org/0009-0004-4311-7708">ORCID 0009-0004-4311-7708</a>) &middot;
+        Field Data Partner: <strong>Falk Viczian</strong> (<em>SolarWave 46</em>,
+        <a href="https://orcid.org/0000-0002-2092-7634">ORCID 0000-0002-2092-7634</a>)
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Headline Verified Numbers</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="stat-num">0.809</div>
+          <div class="stat-label"><strong>DCLDE 2011 <em>Tursiops</em> F1_25</strong> with clean-room <code>v5_open</code> trained on <strong>0% real audio</strong> (<code>P_25 = 94.1%</code>, <code>0.0%</code> surr FPR).</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">0.7788</div>
+          <div class="stat-label"><strong>Sealed Vault 1–5 Composite</strong> with Loop-1 self-distilled <code>v6_open</code> (<code>+0.3397</code> over pure-synth <code>v6a</code>, <code>0.0%</code> surr FPR).</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">89.6%</div>
+          <div class="stat-label"><strong>Background-Free 9-Guild Accuracy</strong> across <code>2,288</code> real calls + <code>100%</code> open-set OOD abstention (<code>BioTaxonHierarchy</code>).</div>
+        </div>
+        <div class="card">
+          <div class="stat-num">4 Decades</div>
+          <div class="stat-label"><strong>Exact Dimensionless Invariance</strong> (<code>0.00000</code> max relative BIC diff) from <code>15 Hz</code> baleen whales to <code>150 kHz</code> ultrasonic bats.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Three-Layer "Subtract-and-Prove" Architecture</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Layer 1 · 3-Way Physics Verifier</h3>
+          <p>Competes three explicit time-domain generative models on locally whitened waveforms: smooth harmonic oscillator (<em>H<sub>T</sub></em>), <em>O(N)</em> phase-folded periodic pulse-train oscillator (<em>H<sub>P</sub></em>), and broadband Dirac-delta CLEAN (<em>H<sub>I</sub></em>), calibrated against recording-internal phase-scrambled surrogates with DEMON vessel and LFM sonar guards.</p>
+        </div>
+        <div class="card">
+          <h3>Layer 1b · Open Neural Proposers</h3>
+          <p>Multi-resolution complex-STFT ResUNets (<code>v3_open</code> &amp; <code>v5_open</code> trained on <strong>0% real audio</strong>, Apache-2.0; plus AlphaZero self-distilled <code>v6_open</code>) paired with Hungarian ballistic-coasting and kinematic X-crossing de-bouncing (<code>-90.5%</code> swaps).</p>
+        </div>
+        <div class="card">
+          <h3>Layer 1c · Background-Free Taxon ID</h3>
+          <p><code>BioTaxonHierarchy</code> consumes strictly physics invariants (never raw spectrograms or ambient noise) to classify 4 physics classes, 9 acoustic guilds, and encounter-level species — predicting blind #1 <em>Tursiops truncatus</em> on unseen Ambracian Gulf <code>002.wav</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Layer 2 · Blind 4-Ch Array Watchdog</h3>
+          <p>Monitors planar quadrilateral closure residuals on streaming 4-hydrophone WAVs with zero prior knowledge of sensor drift, reaching <code>89.0%</code> (<code>178/200</code>) across 10 adversarial regimes <code>R0–R9</code> plus a 30-second hull-knock 3D self-calibration solver.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Benchmarks &amp; Checkpoints</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Checkpoint / Stage</th>
+            <th>Training Provenance</th>
+            <th>License</th>
+            <th>Key Verified Benchmark</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>wave_audit_proposer_v5_open.pt</code></td>
+            <td>71,680 clean-room synthetic waveforms (<strong>0% real audio</strong>)</td>
+            <td><span class="pill">Apache-2.0</span></td>
+            <td>DCLDE 4-file <code>F1_25 = 0.809</code> (<code>P = 94.1%</code>); <code>0.0%</code> surr FPR; baleen/bat/orca universal</td>
+          </tr>
+          <tr>
+            <td><code>wave_audit_proposer_v3_open.pt</code></td>
+            <td>100% clean-room synthetic coastal waveforms (<strong>0% real audio</strong>)</td>
+            <td><span class="pill">Apache-2.0</span></td>
+            <td>Unseen Ambracian Gulf <code>002.wav</code>: <code>1,666</code> whistles, <code>96.9%</code> recall, <code>96.0%</code> Type B</td>
+          </tr>
+          <tr>
+            <td><code>wave_audit_proposer_v6_open.pt</code></td>
+            <td>Clean-room synth + SanctSound GR01 (PD) + Orcasound shards</td>
+            <td><span class="pill pill-warn">CC BY-NC-SA caveat</span></td>
+            <td>Sealed Vault composite <code>0.7788</code> (DCLDE <code>0.8071</code>, 4-Sp <code>0.7898</code>, Garraf <code>119</code>, <code>0.0%</code> surr)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="notice" style="margin-top: 18px;">
+        <strong>Transparent Upstream Heritage Note (Paper 2 §8):</strong> While the standalone <code>wave_audit/</code> Python package and clean-room checkpoints (<code>v3_open</code>, <code>v5_open</code>) are 100% unrestricted <strong>Apache-2.0</strong>, <code>v6_open</code> incorporates unlabeled Orcasound humpback shards whose upstream audio carries a <code>CC BY-NC-SA 4.0</code> heritage caveat. Commercial users requiring strict Apache-2.0 provenance should use <code>v5_open</code> or <code>v3_open</code>.
+      </div>
+    </section>
+
+    <section>
+      <h2>Quickstart</h2>
+      <pre><code>pip install numpy scipy soundfile
+HF_HUB_OFFLINE=1 python -m unittest discover -v -s tests
+
+# Pure-physics standalone audit (zero ML dependencies, zero training data)
+python -m wave_audit audit recording.wav --domain dolphin --passes 2 --out audit.json
+
+# Cross-domain dimensionless scaling: dolphin | orca | baleen | bird | bat
+python -m wave_audit audit whale.wav --domain baleen --passes 2 --out whale_audit.json</code></pre>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        <strong>WAVE-AUDIT</strong> · Independent spare-time open-science research conducted on a volunteer basis under
+        <strong>Solarboot-Projekte gemeinnützige GmbH</strong> (Germany), with no university or commercial affiliation.
+      </p>
+      <p>
+        <a href="https://github.com/j-hoeppner/wave-audit">GitHub</a> &middot;
+        <a href="https://huggingface.co/j-h/wave-audit-open">Hugging Face</a> &middot;
+        <a href="https://j-hoeppner.github.io/wave-token-gpt/">Paper 3 (WAVE-Token &amp; WAVE-GPT)</a> &middot;
+        <a href="https://hoeppner.quest">hoeppner.quest</a> &middot;
+        <a href="https://orcid.org/0009-0004-4311-7708">ORCID 0009-0004-4311-7708</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

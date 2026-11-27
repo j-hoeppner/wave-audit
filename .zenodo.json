@@ -1,0 +1,68 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-11-26",
+    "title": "WAVE-AUDIT (v1–v6.0): Subtract-and-Prove Waveform Physics, Iterative Physics-Certified Self-Distillation, and Background-Free Taxonomic Identification Across Four Frequency Decades",
+    "creators": [
+      {
+        "name": "Höppner, Jonas",
+        "affiliation": "Independent Researcher",
+        "orcid": "0009-0004-4311-7708"
+      }
+    ],
+    "contributors": [
+      {
+        "name": "Viczian, Falk",
+        "affiliation": "Falk Viczian Solarboot-Projekte gemeinnützige GmbH",
+        "orcid": "0000-0002-2092-7634",
+        "type": "DataCollector"
+      }
+    ],
+    "description": "<p><strong>WAVE-AUDIT (v1–v6.0)</strong> is a full-band (15 Hz–150 kHz) waveform analysis-by-synthesis, iterative physics-certified self-distillation, and background-free taxonomic classification framework for passive acoustic monitoring (PAM). Layer 1 operates on raw single- or multi-channel waveforms without lag-0 averaging or low-frequency cropping, competing three explicit time-domain generative wave models—a delay-aligned raised-cosine harmonic oscillator (<em>H<sub>T</sub></em>), an <em>O(N)</em> phase-folded periodic pulse-train oscillator (<em>H<sub>P</sub></em>), and sparse band-limited impulse CLEAN (<em>H<sub>I</sub></em>)—calibrated against recording-internal phase-scrambled surrogates and paired with 2-pass residual peeling, active-sonar and DEMON propeller guards, and dimensionless time-scale mapping. Layer 1b couples this verifier to multi-resolution complex-STFT neural proposers (clean-room 0%-real-audio Apache-2.0 checkpoints <code>v3_open</code> and <code>v5_open</code>, plus iterative self-distilled <code>v6_open</code>), and Stage 2 (<code>BioTaxonHierarchy</code>) classifies verified non-noise calls into 4 physics classes, 9 acoustic guilds, and encounter-level species from background-free physics invariants.</p><p>Evaluated across ten marine, terrestrial, and ultrasonic datasets plus live head-to-head external specialist benchmarks, WAVE-AUDIT uncovers 5.0–9.5% hidden low-frequency tonals in <code>OpenWhistle</code> noise windows, achieves <code>F1_25 = 0.809</code> (<code>F1_2011 = 0.802</code>) on held-out DCLDE dolphins with 0% real audio (<code>v5_open</code>), recovers 5.8 ms ultrasonic bat sweeps and 15–150 Hz baleen calls, and reaches <code>0.7788</code> Sealed Vault composite (<code>v6_open</code>) at <code>0.0%</code> surrogate false-positive rate on DCLDE, killer whales, and humpbacks.</p><p><strong>Licensing:</strong> Manuscript text and figures are licensed under <strong>CC-BY-4.0</strong>. The standalone <code>wave_audit/</code> Python package and clean-room 0%-real-audio checkpoints (<code>v3_open</code>, <code>v5_open</code>) are licensed under <strong>Apache-2.0</strong>; <code>v6_open</code> carries an upstream Orcasound <code>CC BY-NC-SA 4.0</code> audio-heritage caveat documented in Section 8.</p>",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "version": "1.0.0",
+    "keywords": [
+      "bioacoustics",
+      "passive acoustic monitoring",
+      "WAVE-AUDIT",
+      "waveform analysis-by-synthesis",
+      "physics-informed machine learning",
+      "Tursiops truncatus",
+      "cetacean acoustics",
+      "ultrasonic bats",
+      "baleen whales",
+      "self-distillation",
+      "surrogate calibration",
+      "taxonomic classification",
+      "Apache-2.0",
+      "CC-BY-4.0",
+      "open science"
+    ],
+    "notes": "Conceived, engineered, and self-funded independently by Jonas Höppner (Independent Researcher, Germany, ORCID 0009-0004-4311-7708) in spare time with no university or commercial employer affiliation. For transparency, the author also serves on a volunteer basis (ehrenamtlich, within the German statutory Ehrenamtspauschale) supporting Falk Viczian Solarboot-Projekte gemeinnützige GmbH (SolarWave 46), whose 2021 Gulf of Ambracia field recording (Falk Viczian, ORCID 0000-0002-2092-7634) motivated and served as an evaluation benchmark. Manuscript and figures: CC-BY-4.0; standalone wave_audit/ software and 0%-real-audio checkpoints (v3_open, v5_open): Apache-2.0; v6_open carries an upstream Orcasound CC BY-NC-SA 4.0 audio-heritage caveat. Replace the TDCommons Defensive Publication A placeholder URL in related_identifiers upon publication.",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/j-hoeppner/wave-audit",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://huggingface.co/j-h/wave-audit-open",
+        "relation": "isSupplementedBy",
+        "resource_type": "other"
+      },
+      {
+        "identifier": "10.5281/zenodo.24551459",
+        "relation": "isSupplementedBy",
+        "resource_type": "software"
+      },
+      {
+        "identifier": "https://www.tdcommons.org/dpubs_series/REPLACE_WITH_TDCOMMONS_A_ID",
+        "relation": "isSupplementedBy",
+        "resource_type": "publication-technicalnote"
+      }
+    ]
+  }
+}

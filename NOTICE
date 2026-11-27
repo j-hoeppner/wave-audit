@@ -1,0 +1,43 @@
+WAVE-AUDIT ("Subtract-and-Prove Bioacoustics")
+Copyright 2026 Jonas Höppner (Independent Researcher) & WAVE-AUDIT Contributors
+
+This repository includes software and documentation licensed under the
+Apache License, Version 2.0 (see LICENSE). Accompanying Paper 2 manuscript
+text and figures are licensed under CC-BY-4.0.
+
+Model Provenance, Clean-Room Guarantee & Honest Upstream Heritage Notices:
+
+1. `wave_audit/` Python package & clean-room checkpoints (`v3_open`, `v5_open`):
+   - `wave_audit_proposer_v3_open.pt` and `wave_audit_proposer_v5_open.pt`
+     (hosted on Hugging Face: https://huggingface.co/j-h/wave-audit-open)
+     were trained 100% on clean-room physically synthesized waveforms
+     (ZERO third-party real audio recordings). Unrestricted Apache License 2.0.
+
+2. `wave_audit_proposer_v6_open.pt` & `wave_audit/taxon_v6_open.json`
+   (Honest Upstream Orcasound CC BY-NC-SA 4.0 Heritage Caveat):
+   - Trained on clean-room physically synthesized waveforms plus AlphaZero-style
+     physics-certified self-distillation & causal subtract-and-remix over
+     strictly disjoint external archives (19/19 Sealed Benchmark Vault files
+     hard-blocked in code; ZERO NOAA DCLDE non-commercial audio, ZERO Ambracian
+     Gulf 001.wav / 002.wav field recordings):
+       * NOAA NCEI / SanctSound Gray's Reef GR01 Passive Acoustic Archive
+         (U.S. Government Public Domain):
+           - SanctSound_GR01_01_671363112_20181213T210000Z_Post-Deployment.flac
+             (240.0 s, sha256_16=3ac83571c53eeb66)
+           - SanctSound_GR01_01_671363112_20181215T152247Z.flac
+             (240.0 s, sha256_16=50856a4aa9326fbb)
+       * Orcasound Humpback Open Archive shards (via Hugging Face mirror
+         Liana/humpbacks-orcasound-em-hW-data, strictly disjoint shards
+         train-00001-of-00006.parquet [sha256_16=53ef19d186f030a4] and
+         train-00002-of-00006.parquet [sha256_16=9b2180cf63f47d49]).
+   - IMPORTANT HERITAGE CAVEAT (Paper 2 Section 8): While the Hugging Face
+     mirror carried a CC-BY-4.0 dataset card tag at harvest time, the upstream
+     Orcasound hydrophone network distributes its original audio under
+     CC BY-NC-SA 4.0 (Non-Commercial Share-Alike). For strict commercial
+     Apache-2.0 provenance with zero third-party real audio heritage, use
+     `wave_audit_proposer_v5_open.pt` or `wave_audit_proposer_v3_open.pt`.
+
+3. `wave_audit_proposer_v3.pt` (Legacy Research-Only Checkpoint, NOT distributed
+   under Apache-2.0):
+   - Includes NOAA / Scripps DCLDE 2011 development recordings and is restricted
+     to non-commercial research & educational use only.

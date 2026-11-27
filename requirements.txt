@@ -1,0 +1,6 @@
+numpy>=1.24
+scipy>=1.10
+soundfile>=0.12
+# Optional: required only for Layer 1b neural proposers (wave_audit/proposer.py)
+# torch>=2.1
+# huggingface_hub>=0.20
